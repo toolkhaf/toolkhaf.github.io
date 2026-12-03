@@ -63,7 +63,19 @@ h1, h2, .logo { text-transform: uppercase; }
   .clock .date { font-size: 13px; color: #5a6b84; }
   .info a { color: #1450a0; font-weight: 600; }
   .info a:hover { text-decoration: underline; }
-  @media print { body * { visibility: hidden; } #invoice, #invoice * { visibility: visible; } #invoice { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; } }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; }
+    header, footer, .crumb, h1, .sub, .wrap > .info, .tk-lang-btn, .tk-lang-menu { display: none !important; }
+    .wrap { max-width: none; padding: 0; margin: 0; }
+    .tool { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+    .tool > :not(#invoice) { display: none !important; }
+    #invoice { display: block; margin: 0; padding: 0; background: #fff; box-shadow: none; border-radius: 0; }
+    #invoice h2 { font-size: 22px; margin-bottom: 10px; }
+    #invoice p, #invoice table.tbl { font-size: 14px; }
+    #invoice table.tbl th, #invoice table.tbl td { padding: 6px 8px; }
+    #invoice table.tbl tr { page-break-inside: avoid; }
+  }
 
 </style>
 <script type="application/ld+json">
