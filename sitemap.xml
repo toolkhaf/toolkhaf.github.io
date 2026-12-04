@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://toolkhaf.github.io/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -56,6 +56,16 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://toolkhaf.github.io/compress-pdf.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/contact.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://toolkhaf.github.io/countdown-timer.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -91,8 +101,33 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://toolkhaf.github.io/image-compressor.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/image-converter.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/image-cropper.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/image-resizer.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://toolkhaf.github.io/invoice-generator.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/jpg-to-pdf.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -111,6 +146,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://toolkhaf.github.io/merge-pdf.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://toolkhaf.github.io/metronome.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -121,8 +161,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://toolkhaf.github.io/pdf-page-counter.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://toolkhaf.github.io/percentage-calculator.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/photo-filters.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -148,6 +198,11 @@
   <url>
     <loc>https://toolkhaf.github.io/scientific-calculator.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://toolkhaf.github.io/split-pdf.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -192,11 +247,6 @@
   </url>
   <url>
     <loc>https://toolkhaf.github.io/world-clock.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://toolkhaf.github.io/contact.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
