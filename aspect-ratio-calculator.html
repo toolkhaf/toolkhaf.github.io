@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspect Ratio Calculator — Find Any Ratio Free | ToolKhaf</title>
+<meta name="description" content="Free aspect ratio calculator — find the ratio of any width and height, or work out the missing side from a ratio like 16:9.">
+<link rel="canonical" href="https://toolkhaf.github.io/aspect-ratio-calculator.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .bigout { font-size: 30px; font-weight: 800; color: #1450a0; text-align: center; margin-top: 16px; line-height: 1.25; word-break: break-word; }
+  .winner { background: #e8eef7; border-radius: 12px; padding: 16px; margin-top: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1450a0; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Aspect Ratio Calculator \u2014 Find Any Ratio Free | ToolKhaf", "url": "https://toolkhaf.github.io/aspect-ratio-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free aspect ratio calculator \u2014 find the ratio of any width and height, or work out the missing side from a ratio like 16:9."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is aspect ratio?", "acceptedAnswer": {"@type": "Answer", "text": "The shape of a rectangle \u2014 its width compared to its height, written like 16:9."}}, {"@type": "Question", "name": "What ratio is 1920 \u00d7 1080?", "acceptedAnswer": {"@type": "Answer", "text": "16:9. Divide both sides by 120 and you get 16 by 9."}}, {"@type": "Question", "name": "What is the best aspect ratio for video?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 for YouTube and TV, 9:16 for vertical phone video, and 1:1 for square social posts."}}, {"@type": "Question", "name": "Can I use decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter any width and height \u2014 the ratio is worked out from the numbers you give."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Aspect Ratio Calculator</h1>
+  <p class="sub">Find the ratio of any size — or the missing side from a ratio.</p>
+  <div class="tool">
+    <h2 style="font-size:17px;margin-bottom:4px">Find the ratio</h2>
+    <label for="arW">Width (px)</label>
+    <input type="number" id="arW" min="1" step="any" placeholder="e.g. 1920" value="1920">
+    <label for="arH">Height (px)</label>
+    <input type="number" id="arH" min="1" step="any" placeholder="e.g. 1080" value="1080">
+    <button type="button" onclick="arRatio()">Find ratio</button>
+    <div class="result" id="arRes1">
+      <div class="num" id="arRatioOut"></div>
+      <div class="note" id="arRatioNote"></div>
+    </div>
+    <h2 style="font-size:17px;margin:26px 0 4px">Find the missing side</h2>
+    <label for="arPreset">Ratio</label>
+    <select id="arPreset">
+      <option value="16:9">16:9 — widescreen</option>
+      <option value="4:3">4:3 — classic</option>
+      <option value="1:1">1:1 — square</option>
+      <option value="21:9">21:9 — ultrawide</option>
+      <option value="3:2">3:2 — photo</option>
+      <option value="9:16">9:16 — phone video</option>
+    </select>
+    <label for="arKnown">Known side</label>
+    <select id="arKnown">
+      <option value="w">I know the width</option>
+      <option value="h">I know the height</option>
+    </select>
+    <label for="arVal">Value (px)</label>
+    <input type="number" id="arVal" min="1" step="any" placeholder="e.g. 1280" value="1280">
+    <button type="button" onclick="arSide()">Find missing side</button>
+    <div class="result" id="arRes2">
+      <div class="num" id="arSideOut"></div>
+      <div class="note" id="arSideNote"></div>
+    </div>
+    <div class="err" id="arErr"></div>
+  </div>
+  <div class="info">
+    <h2>How to use the Aspect Ratio Calculator</h2>
+    <p>To find a ratio, enter any width and height and tap Find ratio. The page gives the simplest ratio — 1920 × 1080 is 16:9.</p>
+    <p>To find a missing side, pick a ratio, say which side you know, enter its value and tap Find missing side.</p>
+    <p>16:9 is widescreen video, 4:3 is classic TV, 1:1 is square, and 9:16 is vertical phone video.</p>
+    <p>Learn more about <a href="https://en.wikipedia.org/wiki/Aspect_ratio_(image)" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">aspect ratio</a> on Wikipedia.</p>
+  </div>
+  <div class="info">
+    <h2>Frequently asked questions</h2>
+<p><strong>What is aspect ratio?</strong><br>The shape of a rectangle — its width compared to its height, written like 16:9.</p>
+<p><strong>What ratio is 1920 × 1080?</strong><br>16:9. Divide both sides by 120 and you get 16 by 9.</p>
+<p><strong>What is the best aspect ratio for video?</strong><br>16:9 for YouTube and TV, 9:16 for vertical phone video, and 1:1 for square social posts.</p>
+<p><strong>Can I use decimals?</strong><br>Yes. Enter any width and height — the ratio is worked out from the numbers you give.</p>
+
+  </div>
+  <div class="info">
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="image-resizer.html">Image Resizer</a> — change a photo's width and height</li>
+      <li><a href="image-cropper.html">Image Cropper</a> — cut a photo to the part you want</li>
+      <li><a href="unit-converter.html">Unit Converter</a> — length, weight and more</li>
+      <li><a href="gradient-generator.html">Gradient Generator</a> — build CSS gradients</li>
+
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Found a problem?</h2>
+    <p>If this tool is not working right, or something prints wrong, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20%E2%80%94%20Aspect%20Ratio%20Calculator%20problem">mzbutt129@gmail.com</a>.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+
+function tkErr(id, msg){ var e=document.getElementById(id); if(!e) return; e.textContent=msg; e.style.display="block"; }
+function tkHideErr(id){ var e=document.getElementById(id); if(e) e.style.display="none"; }
+function tkNum(v){ return v.toLocaleString("en-US", {maximumFractionDigits: 2}); }
+function tkMoney(v){ return v.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2}); }
+function tkCopyText(t, btn){
+  function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied!"; setTimeout(function(){ btn.textContent=o; }, 1200); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ tkCopyFallback(t); done(); }); }
+  else { tkCopyFallback(t); done(); }
+}
+function tkCopyFallback(t){
+  var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function arGcd(a, b){ a = Math.round(a); b = Math.round(b); while(b){ var t = b; b = a % b; a = t; } return a || 1; }
+function arName(rw, rh){
+  var known = {"16:9": "widescreen", "4:3": "classic", "1:1": "square", "21:9": "ultrawide", "3:2": "photo", "9:16": "phone video"};
+  return known[rw + ":" + rh] || "";
+}
+function arRatio(){
+  tkHideErr("arErr");
+  var w = parseFloat(document.getElementById("arW").value);
+  var h = parseFloat(document.getElementById("arH").value);
+  if(!(w > 0) || !(h > 0)){ tkErr("arErr", "Enter a width and height above 0."); return; }
+  var g = arGcd(w, h);
+  var rw = Math.round(w / g), rh = Math.round(h / g);
+  var nm = arName(rw, rh);
+  document.getElementById("arRatioOut").textContent = rw + ":" + rh;
+  document.getElementById("arRatioNote").innerHTML = tkNum(w) + " × " + tkNum(h) + " simplifies to <b>" + rw + ":" + rh + "</b>" + (nm ? " — " + nm : "") + "<br>Decimal ratio: <b>" + (w / h).toFixed(3) + "</b>";
+  document.getElementById("arRes1").style.display = "block";
+}
+function arSide(){
+  tkHideErr("arErr");
+  var rp = document.getElementById("arPreset").value.split(":");
+  var rw = parseFloat(rp[0]), rh = parseFloat(rp[1]);
+  var known = document.getElementById("arKnown").value;
+  var v = parseFloat(document.getElementById("arVal").value);
+  if(!(v > 0)){ tkErr("arErr", "Enter a value above 0."); return; }
+  var out, label;
+  if(known === "w"){ out = Math.round(v * rh / rw); label = "Height"; }
+  else { out = Math.round(v * rw / rh); label = "Width"; }
+  document.getElementById("arSideOut").textContent = tkNum(out) + " px";
+  document.getElementById("arSideNote").innerHTML = "At " + rw + ":" + rh + ", a " + (known === "w" ? "width" : "height") + " of <b>" + tkNum(v) + " px</b> gives a " + label.toLowerCase() + " of <b>" + tkNum(out) + " px</b>";
+  document.getElementById("arRes2").style.display = "block";
+}
+
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+</body>
+</html>
