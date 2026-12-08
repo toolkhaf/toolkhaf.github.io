@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompt Generator — ChatGPT & Midjourney Prompts Free | ToolKhaf</title>
+<meta name="description" content="Free AI prompt generator — build better prompts for ChatGPT, Claude, Midjourney and DALL-E. Pick your goal, tone and style, copy the prompt, done.">
+<link rel="canonical" href="https://toolkhaf.github.io/ai-prompt-generator.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tabbtn { flex: 1; padding: 12px 8px; font-size: 16px; background: #e8eef7; color: #1450a0; border-radius: 10px; }
+  .tabbtn.active { background: #1450a0; color: #fff; }
+  .tabpane { display: none; }
+  .tabpane.active { display: block; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Prompt Generator \u2014 ChatGPT & Midjourney Prompts Free | ToolKhaf", "url": "https://toolkhaf.github.io/ai-prompt-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI prompt generator \u2014 build better prompts for ChatGPT, Claude, Midjourney and DALL-E. Pick your goal, tone and style, copy the prompt, done."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AI prompt?", "acceptedAnswer": {"@type": "Answer", "text": "A prompt is the instruction you give an AI tool. For a chatbot it is your question or task; for an image tool it is the description of the picture you want."}}, {"@type": "Question", "name": "Why do good prompts give better answers?", "acceptedAnswer": {"@type": "Answer", "text": "The more detail you give \u2014 the task, the topic, the audience, the tone and the format \u2014 the closer the AI gets to what you actually want. Vague prompts get vague answers."}}, {"@type": "Question", "name": "Can I use these prompts in ChatGPT and Midjourney?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Chat prompts work in ChatGPT, Claude, Gemini and other chatbots. Image prompts work in Midjourney, DALL-E, Stable Diffusion and other image tools."}}, {"@type": "Question", "name": "Is my text sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your prompts are built in your browser, on your device. Nothing is uploaded or stored."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>AI Prompt Generator</h1>
+  <p class="sub">Build better prompts for ChatGPT, Claude, Midjourney and more — pick, generate, copy.</p>
+  <div class="tool">
+    <div class="tabs">
+      <button type="button" class="tabbtn active" id="pgChatTab" onclick="pgTab('chat')">Chat prompts</button>
+      <button type="button" class="tabbtn" id="pgImgTab" onclick="pgTab('img')">Image prompts</button>
+    </div>
+    <div class="tabpane active" id="pgChatPane">
+      <label for="pgTask">What do you want the AI to do?</label>
+      <select id="pgTask">
+        <option value="Write">Write</option>
+        <option value="Explain">Explain</option>
+        <option value="Summarize">Summarize</option>
+        <option value="Make a plan">Make a plan</option>
+        <option value="Write code">Write code</option>
+        <option value="Draft an email">Draft an email</option>
+        <option value="Brainstorm ideas">Brainstorm ideas</option>
+        <option value="Translate">Translate</option>
+        <option value="Review and improve">Review and improve</option>
+      </select>
+      <label for="pgTopic">Topic / details</label>
+      <textarea id="pgTopic" rows="4" placeholder="What is it about? Add any details the AI needs…"></textarea>
+      <label for="pgTone">Tone</label>
+      <select id="pgTone">
+        <option value="Professional">Professional</option>
+        <option value="Friendly">Friendly</option>
+        <option value="Casual">Casual</option>
+        <option value="Formal">Formal</option>
+        <option value="Persuasive">Persuasive</option>
+        <option value="Simple">Simple</option>
+      </select>
+      <label for="pgAudience">Audience (optional)</label>
+      <input type="text" id="pgAudience" placeholder="e.g. first-time travellers, school students, business owners">
+      <label for="pgFormat">Format</label>
+      <select id="pgFormat">
+        <option value="Paragraphs">Paragraphs</option>
+        <option value="Bullet points">Bullet points</option>
+        <option value="Table">Table</option>
+        <option value="Step-by-step">Step-by-step</option>
+      </select>
+      <label for="pgLength">Length</label>
+      <select id="pgLength">
+        <option value="Short">Short</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Detailed">Detailed</option>
+      </select>
+      <button type="button" onclick="pgChatGo()">Generate prompt</button>
+      <div class="presetrow">
+        <button type="button" class="sec" onclick="pgChatEx(0)">Example: visa email</button>
+        <button type="button" class="sec" onclick="pgChatEx(1)">Example: explain Schengen</button>
+        <button type="button" class="sec" onclick="pgChatEx(2)">Example: IELTS plan</button>
+      </div>
+      <div id="pgChatOut" class="outbox" style="display:none">
+        <label>Your prompt — paste it into ChatGPT, Claude or Gemini</label>
+        <div class="mono" id="pgChatText"></div>
+        <button type="button" class="copybtn sec" onclick="tkCopyText(document.getElementById('pgChatText').textContent, this)">Copy prompt</button>
+      </div>
+      <div class="err" id="pgChatErr"></div>
+    </div>
+    <div class="tabpane" id="pgImgPane">
+      <label for="pgSubject">Subject — what should the picture show?</label>
+      <input type="text" id="pgSubject" placeholder="e.g. a cricket stadium in Sialkot at sunset">
+      <label for="pgStyle">Style</label>
+      <select id="pgStyle">
+        <option value="Photorealistic">Photorealistic</option>
+        <option value="Anime">Anime</option>
+        <option value="Oil painting">Oil painting</option>
+        <option value="Digital art">Digital art</option>
+        <option value="3D render">3D render</option>
+        <option value="Cinematic">Cinematic</option>
+        <option value="Watercolor">Watercolor</option>
+        <option value="Cyberpunk">Cyberpunk</option>
+        <option value="Pixel art">Pixel art</option>
+      </select>
+      <label for="pgLight">Lighting</label>
+      <select id="pgLight">
+        <option value="Natural light">Natural light</option>
+        <option value="Golden hour">Golden hour</option>
+        <option value="Studio light">Studio light</option>
+        <option value="Neon">Neon</option>
+        <option value="Dramatic">Dramatic</option>
+        <option value="Soft">Soft</option>
+      </select>
+      <label for="pgShot">Shot</label>
+      <select id="pgShot">
+        <option value="Close-up">Close-up</option>
+        <option value="Portrait">Portrait</option>
+        <option value="Wide shot">Wide shot</option>
+        <option value="Aerial view">Aerial view</option>
+        <option value="Macro">Macro</option>
+      </select>
+      <label for="pgMood">Mood</label>
+      <select id="pgMood">
+        <option value="Calm">Calm</option>
+        <option value="Epic">Epic</option>
+        <option value="Mysterious">Mysterious</option>
+        <option value="Joyful">Joyful</option>
+        <option value="Dark">Dark</option>
+      </select>
+      <label for="pgAR">Aspect ratio</label>
+      <select id="pgAR">
+        <option value="1:1">1:1 — square</option>
+        <option value="16:9" selected>16:9 — widescreen</option>
+        <option value="9:16">9:16 — vertical</option>
+        <option value="4:3">4:3 — classic</option>
+        <option value="3:2">3:2 — photo</option>
+      </select>
+      <div class="chk"><label><input type="checkbox" id="pgMJ" checked> Add Midjourney parameters (--ar and --v 6)</label></div>
+      <button type="button" onclick="pgImgGo()">Generate prompt</button>
+      <div class="presetrow">
+        <button type="button" class="sec" onclick="pgImgEx(0)">Example: stadium</button>
+        <button type="button" class="sec" onclick="pgImgEx(1)">Example: cat astronaut</button>
+        <button type="button" class="sec" onclick="pgImgEx(2)">Example: leather jacket</button>
+      </div>
+      <div id="pgImgOut" class="outbox" style="display:none">
+        <label>Your prompt — paste it into Midjourney, DALL-E or any image AI</label>
+        <div class="mono" id="pgImgText"></div>
+        <button type="button" class="copybtn sec" onclick="tkCopyText(document.getElementById('pgImgText').textContent, this)">Copy prompt</button>
+      </div>
+      <div class="err" id="pgImgErr"></div>
+    </div>
+    <p class="hint">Your text never leaves your device — prompts are built in your browser, nothing is uploaded or stored.</p>
+  </div>
+  <div class="info">
+    <h2>How to use the AI Prompt Generator</h2>
+    <p>For a chat prompt, pick what you want the AI to do, write your topic and details, then choose a tone, audience, format and length. Tap Generate prompt and copy the result into ChatGPT, Claude or Gemini.</p>
+    <p>For an image prompt, describe your subject, then pick a style, lighting, shot, mood and aspect ratio. Tap Generate prompt and copy the result into Midjourney, DALL-E or any image AI. Tick the Midjourney box to add --ar and --v 6 parameters.</p>
+    <p>Tap any Example button to see a finished prompt in one tap, then change the fields to make it your own.</p>
+    <p>Learn more about <a href="https://en.wikipedia.org/wiki/Prompt_engineering" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">prompt engineering</a> on Wikipedia.</p>
+  </div>
+  <div class="info">
+    <h2>Frequently asked questions</h2>
+<p><strong>What is an AI prompt?</strong><br>A prompt is the instruction you give an AI tool. For a chatbot it is your question or task; for an image tool it is the description of the picture you want.</p>
+<p><strong>Why do good prompts give better answers?</strong><br>The more detail you give — the task, the topic, the audience, the tone and the format — the closer the AI gets to what you actually want. Vague prompts get vague answers.</p>
+<p><strong>Can I use these prompts in ChatGPT and Midjourney?</strong><br>Yes. Chat prompts work in ChatGPT, Claude, Gemini and other chatbots. Image prompts work in Midjourney, DALL-E, Stable Diffusion and other image tools.</p>
+<p><strong>Is my text sent anywhere?</strong><br>No. Your prompts are built in your browser, on your device. Nothing is uploaded or stored.</p>
+
+  </div>
+  <div class="info">
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="word-counter.html">Word Counter</a> — count words and characters</li>
+      <li><a href="text-to-speech.html">Text to Speech</a> — listen to any text read aloud</li>
+      <li><a href="lorem-ipsum-generator.html">Lorem Ipsum Generator</a> — filler text for designs</li>
+      <li><a href="typing-speed-test.html">Typing Speed Test</a> — check your WPM and accuracy</li>
+
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Found a problem?</h2>
+    <p>If this tool is not working right, or something prints wrong, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20%E2%80%94%20AI%20Prompt%20Generator%20problem">mzbutt129@gmail.com</a>.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+
+function tkErr(id, msg){ var e=document.getElementById(id); if(!e) return; e.textContent=msg; e.style.display="block"; }
+function tkHideErr(id){ var e=document.getElementById(id); if(e) e.style.display="none"; }
+function tkNum(v){ return v.toLocaleString("en-US", {maximumFractionDigits: 2}); }
+function tkMoney(v){ return v.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2}); }
+function tkCopyText(t, btn){
+  function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied!"; setTimeout(function(){ btn.textContent=o; }, 1200); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ tkCopyFallback(t); done(); }); }
+  else { tkCopyFallback(t); done(); }
+}
+function tkCopyFallback(t){
+  var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function pgTab(which){
+  var chat = which === "chat";
+  document.getElementById("pgChatTab").className = "tabbtn" + (chat ? " active" : "");
+  document.getElementById("pgImgTab").className = "tabbtn" + (chat ? "" : " active");
+  document.getElementById("pgChatPane").className = "tabpane" + (chat ? " active" : "");
+  document.getElementById("pgImgPane").className = "tabpane" + (chat ? "" : " active");
+}
+var PG_VERB = {
+  "Write": "Write about",
+  "Explain": "Explain",
+  "Summarize": "Summarize",
+  "Make a plan": "Make a plan for",
+  "Write code": "Write code to",
+  "Draft an email": "Draft an email about",
+  "Brainstorm ideas": "Brainstorm ideas for",
+  "Translate": "Translate",
+  "Review and improve": "Review and improve this:"
+};
+var PG_FORMAT = {
+  "Paragraphs": "in clear paragraphs",
+  "Bullet points": "as bullet points",
+  "Table": "as a table",
+  "Step-by-step": "as step-by-step instructions"
+};
+var PG_LENGTH = {
+  "Short": "Keep it short and to the point.",
+  "Medium": "Give a medium-length answer with enough detail.",
+  "Detailed": "Give a detailed, thorough answer."
+};
+function pgBuildChat(o){
+  var p = "Act as a helpful assistant. " + PG_VERB[o.task] + " " + o.topic + ".";
+  if(o.audience) p += " Audience: " + o.audience + ".";
+  p += " Tone: " + o.tone + ". Present it " + PG_FORMAT[o.format] + ". " + PG_LENGTH[o.length];
+  return p;
+}
+function pgChatGo(){
+  tkHideErr("pgChatErr");
+  var topic = document.getElementById("pgTopic").value.trim();
+  if(!topic){ tkErr("pgChatErr", "Write your topic or details first."); return; }
+  var p = pgBuildChat({
+    task: document.getElementById("pgTask").value,
+    topic: topic,
+    tone: document.getElementById("pgTone").value,
+    audience: document.getElementById("pgAudience").value.trim(),
+    format: document.getElementById("pgFormat").value,
+    length: document.getElementById("pgLength").value
+  });
+  document.getElementById("pgChatText").textContent = p;
+  document.getElementById("pgChatOut").style.display = "block";
+}
+var PG_CHAT_EX = [
+  { task: "Draft an email", topic: "a client, telling them their visa application is delayed by two weeks and what we are doing about it", tone: "Professional", audience: "a worried visa client", format: "Paragraphs", length: "Short" },
+  { task: "Explain", topic: "the Schengen 90/180 day rule for first-time travellers", tone: "Simple", audience: "first-time travellers", format: "Step-by-step", length: "Medium" },
+  { task: "Make a plan", topic: "preparing for the IELTS exam in 7 days, with 2 hours of study a day", tone: "Friendly", audience: "a student", format: "Table", length: "Detailed" }
+];
+function pgChatEx(i){
+  var e = PG_CHAT_EX[i];
+  document.getElementById("pgTask").value = e.task;
+  document.getElementById("pgTopic").value = e.topic;
+  document.getElementById("pgTone").value = e.tone;
+  document.getElementById("pgAudience").value = e.audience;
+  document.getElementById("pgFormat").value = e.format;
+  document.getElementById("pgLength").value = e.length;
+  pgChatGo();
+}
+function pgBuildImg(o){
+  var p = o.subject + ", " + o.style.toLowerCase() + " style, " + o.lighting.toLowerCase() + ", " + o.shot.toLowerCase() + ", " + o.mood.toLowerCase() + " mood";
+  if(o.mj){ p += " --ar " + o.ar + " --v 6"; }
+  else { p += ", " + o.ar + " aspect ratio"; }
+  return p;
+}
+function pgImgGo(){
+  tkHideErr("pgImgErr");
+  var subject = document.getElementById("pgSubject").value.trim();
+  if(!subject){ tkErr("pgImgErr", "Describe your subject first."); return; }
+  var p = pgBuildImg({
+    subject: subject,
+    style: document.getElementById("pgStyle").value,
+    lighting: document.getElementById("pgLight").value,
+    shot: document.getElementById("pgShot").value,
+    mood: document.getElementById("pgMood").value,
+    ar: document.getElementById("pgAR").value,
+    mj: document.getElementById("pgMJ").checked
+  });
+  document.getElementById("pgImgText").textContent = p;
+  document.getElementById("pgImgOut").style.display = "block";
+}
+var PG_IMG_EX = [
+  { subject: "a cricket stadium in Sialkot at sunset, floodlights on, crowd cheering", style: "Cinematic", lighting: "Golden hour", shot: "Wide shot", mood: "Epic", ar: "16:9", mj: true },
+  { subject: "a cute cat astronaut floating in space with a fish-shaped helmet", style: "Anime", lighting: "Soft", shot: "Portrait", mood: "Joyful", ar: "1:1", mj: true },
+  { subject: "a brown leather jacket on a wooden hanger against a plain wall, product photo", style: "Photorealistic", lighting: "Studio light", shot: "Close-up", mood: "Calm", ar: "4:3", mj: false }
+];
+function pgImgEx(i){
+  var e = PG_IMG_EX[i];
+  document.getElementById("pgSubject").value = e.subject;
+  document.getElementById("pgStyle").value = e.style;
+  document.getElementById("pgLight").value = e.lighting;
+  document.getElementById("pgShot").value = e.shot;
+  document.getElementById("pgMood").value = e.mood;
+  document.getElementById("pgAR").value = e.ar;
+  document.getElementById("pgMJ").checked = e.mj;
+  pgImgGo();
+}
+
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+</body>
+</html>
