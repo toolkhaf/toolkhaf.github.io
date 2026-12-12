@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Bill Calculator — Units to Bill Amount | ToolKhaf</title>
+<meta name="description" content="Free electricity bill calculator — multiply units used by your rate per unit, add fixed charges and tax, and see your estimated bill.">
+<link rel="canonical" href="https://toolkhaf.github.io/electricity-bill-calculator.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .bigout { font-size: 30px; font-weight: 800; color: #1450a0; text-align: center; margin-top: 16px; line-height: 1.25; word-break: break-word; }
+  .winner { background: #e8eef7; border-radius: 12px; padding: 16px; margin-top: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1450a0; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electricity Bill Calculator \u2014 Units to Bill Amount | ToolKhaf", "url": "https://toolkhaf.github.io/electricity-bill-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free electricity bill calculator \u2014 multiply units used by your rate per unit, add fixed charges and tax, and see your estimated bill."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is one unit of electricity?", "acceptedAnswer": {"@type": "Answer", "text": "One unit is one kilowatt-hour (kWh) \u2014 using 1,000 watts for one hour. Your meter counts these units."}}, {"@type": "Question", "name": "Where do I find my rate per unit?", "acceptedAnswer": {"@type": "Answer", "text": "On your electricity bill, usually next to the units used. Rates vary by provider, region and customer type, so always use the rate from your own bill."}}, {"@type": "Question", "name": "Why is my real bill different from the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Many tariffs use slabs \u2014 a higher rate after a certain number of units \u2014 plus meter rent, surcharges or other fees. This calculator gives a straight estimate from the numbers you type."}}, {"@type": "Question", "name": "Is tax included?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you enter a tax percentage. It is worked out on the energy charge plus fixed charges."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Electricity Bill Calculator</h1>
+  <p class="sub">Units used times your rate per unit — estimate your electricity bill.</p>
+  <div class="tool">
+    <label for="ebUnits">Units used (kWh)</label>
+    <input type="number" id="ebUnits" min="0" step="any" placeholder="e.g. 250" value="250">
+    <label for="ebRate">Rate per unit</label>
+    <input type="number" id="ebRate" min="0" step="any" placeholder="e.g. 0.30" value="0.30">
+    <label for="ebFixed">Fixed charges (optional)</label>
+    <input type="number" id="ebFixed" min="0" step="any" placeholder="e.g. 0" value="0">
+    <label for="ebTax">Tax (%) (optional)</label>
+    <input type="number" id="ebTax" min="0" step="any" placeholder="e.g. 0" value="0">
+    <button type="button" onclick="ebGo()">Calculate bill</button>
+    <div id="ebOut" style="display:none">
+      <table class="tbl">
+        <tr><th>Part</th><th>Amount</th></tr>
+        <tr><td>Energy charge (units × rate)</td><td id="ebEnergy"></td></tr>
+        <tr><td>Fixed charges</td><td id="ebFixedOut"></td></tr>
+        <tr><td id="ebTaxLabel">Tax</td><td id="ebTaxOut"></td></tr>
+        <tr><td><strong>Estimated total bill</strong></td><td id="ebTotal"></td></tr>
+      </table>
+    </div>
+    <div class="err" id="ebErr"></div>
+    <p class="hint">Rates are different for every provider and region — type the rate per unit from your own bill. If your tariff has slabs (different rates after certain units) or extra surcharges, the real bill will differ from this estimate.</p>
+  </div>
+  <div class="info">
+    <h2>How to use the Electricity Bill Calculator</h2>
+    <p>Enter the units you used — that is the kWh figure on your meter or bill — and your rate per unit.</p>
+    <p>Add fixed charges and tax percentage if your bill has them, then tap Calculate bill.</p>
+    <p>The table breaks the bill into energy charge, fixed charges, tax and total, so you can compare it with your real bill.</p>
+    <p>Learn more about <a href="https://en.wikipedia.org/wiki/Kilowatt-hour" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">the kilowatt-hour</a> on Wikipedia.</p>
+  </div>
+  <div class="info">
+    <h2>Frequently asked questions</h2>
+<p><strong>What is one unit of electricity?</strong><br>One unit is one kilowatt-hour (kWh) — using 1,000 watts for one hour. Your meter counts these units.</p>
+<p><strong>Where do I find my rate per unit?</strong><br>On your electricity bill, usually next to the units used. Rates vary by provider, region and customer type, so always use the rate from your own bill.</p>
+<p><strong>Why is my real bill different from the estimate?</strong><br>Many tariffs use slabs — a higher rate after a certain number of units — plus meter rent, surcharges or other fees. This calculator gives a straight estimate from the numbers you type.</p>
+<p><strong>Is tax included?</strong><br>Only if you enter a tax percentage. It is worked out on the energy charge plus fixed charges.</p>
+
+  </div>
+  <div class="info">
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="unit-converter.html">Unit Converter</a> — length, weight, temperature and more</li>
+      <li><a href="gst-calculator.html">GST Calculator</a> — add or remove GST at any rate</li>
+      <li><a href="percentage-calculator.html">Percentage Calculator</a> — percent of a number, increase and decrease</li>
+      <li><a href="salary-calculator.html">Salary Calculator</a> — convert pay between hourly and yearly</li>
+
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Found a problem?</h2>
+    <p>If this tool is not working right, or something prints wrong, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20%E2%80%94%20Electricity%20Bill%20Calculator%20problem">mzbutt129@gmail.com</a>.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+
+function tkErr(id, msg){ var e=document.getElementById(id); if(!e) return; e.textContent=msg; e.style.display="block"; }
+function tkHideErr(id){ var e=document.getElementById(id); if(e) e.style.display="none"; }
+function tkNum(v){ return v.toLocaleString("en-US", {maximumFractionDigits: 2}); }
+function tkMoney(v){ return v.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2}); }
+function tkCopyText(t, btn){
+  function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied!"; setTimeout(function(){ btn.textContent=o; }, 1200); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ tkCopyFallback(t); done(); }); }
+  else { tkCopyFallback(t); done(); }
+}
+function tkCopyFallback(t){
+  var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+
+/*TK-LOGIC-START*/
+function billCalc(units, rate, fixed, taxPct){
+  var energy = units * rate;
+  var subtotal = energy + fixed;
+  var tax = subtotal * taxPct / 100;
+  return {energy: energy, fixed: fixed, tax: tax, total: subtotal + tax};
+}
+/*TK-LOGIC-END*/
+
+function ebGo(){
+  tkHideErr("ebErr");
+  var units = parseFloat(document.getElementById("ebUnits").value);
+  var rate = parseFloat(document.getElementById("ebRate").value);
+  var fixed = parseFloat(document.getElementById("ebFixed").value);
+  var tax = parseFloat(document.getElementById("ebTax").value);
+  if(!(units >= 0)){ tkErr("ebErr", "Enter the units used, 0 or more."); return; }
+  if(!(rate >= 0)){ tkErr("ebErr", "Enter your rate per unit, 0 or more."); return; }
+  if(isNaN(fixed) || fixed < 0) fixed = 0;
+  if(isNaN(tax) || tax < 0) tax = 0;
+  var r = billCalc(units, rate, fixed, tax);
+  document.getElementById("ebEnergy").textContent = tkNum(r.energy);
+  document.getElementById("ebFixedOut").textContent = tkNum(r.fixed);
+  document.getElementById("ebTaxLabel").textContent = "Tax (" + tkNum(tax) + "%)";
+  document.getElementById("ebTaxOut").textContent = tkNum(r.tax);
+  document.getElementById("ebTotal").textContent = tkNum(r.total);
+  document.getElementById("ebOut").style.display = "block";
+}
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+</body>
+</html>
