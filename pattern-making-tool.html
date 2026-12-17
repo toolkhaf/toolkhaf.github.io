@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern Making Tool — Printable Garment Pattern Measurements | ToolKhaf</title>
+<meta name="description" content="Free pattern making tool — enter body measurements and get pattern piece measurements with seam allowance for a t-shirt, shirt, trouser or skirt, with a printable layout.">
+<link rel="canonical" href="https://toolkhaf.github.io/pattern-making-tool.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .bigout { font-size: 30px; font-weight: 800; color: #1450a0; text-align: center; margin-top: 16px; line-height: 1.25; word-break: break-word; }
+  .winner { background: #e8eef7; border-radius: 12px; padding: 16px; margin-top: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1450a0; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pattern Making Tool \u2014 Printable Garment Pattern Measurements | ToolKhaf", "url": "https://toolkhaf.github.io/pattern-making-tool.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free pattern making tool \u2014 enter body measurements and get pattern piece measurements with seam allowance for a t-shirt, shirt, trouser or skirt, with a printable layout."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ease in pattern making?", "acceptedAnswer": {"@type": "Answer", "text": "Ease is the extra room added over the body measurement so the garment can be worn and moved in. A regular t-shirt usually has about 4 inches of chest ease; slim fits use less and loose fits more."}}, {"@type": "Question", "name": "Do the cut sizes include seam allowance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The cut width and length add your seam allowance on every side. The finished column shows the size after sewing, before allowance."}}, {"@type": "Question", "name": "Can I cut fabric directly from the diagram?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 the diagram is a schematic layout, not a full-size pattern. Use the measurements to draft the pieces on paper, including curves, then fit-test a sample."}}, {"@type": "Question", "name": "What measurements do I need for trousers?", "acceptedAnswer": {"@type": "Answer", "text": "Waist, hip and outseam length (waist to hem). The tool splits the hip measurement into front and back legs, with the back leg slightly wider for seat room."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Pattern Making Tool</h1>
+  <p class="sub">Body measurements in — pattern piece measurements and a printable layout out.</p>
+  <div class="tool">
+    <style>
+    @media print { body * { visibility: hidden; } #pmPrint, #pmPrint * { visibility: visible; } #pmPrint { position: absolute; left: 0; top: 0; width: 100%; } }
+    .pmgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    @media (max-width: 520px) { .pmgrid { grid-template-columns: 1fr; } }
+    </style>
+    <label for="pmGarment">Garment</label>
+    <select id="pmGarment" onchange="pmGarmentChange()">
+      <option value="tshirt" selected>T-shirt</option>
+      <option value="shirt">Shirt</option>
+      <option value="trouser">Trouser</option>
+      <option value="skirt">Skirt</option>
+    </select>
+    <label for="pmUnit">Measurement unit</label>
+    <select id="pmUnit">
+      <option value="in" selected>Inches</option>
+      <option value="cm">Centimetres</option>
+    </select>
+    <div class="pmgrid">
+      <div><label for="pmChest">Chest / bust</label><input type="number" id="pmChest" min="0" step="any" value="40"></div>
+      <div><label for="pmWaist">Waist</label><input type="number" id="pmWaist" min="0" step="any" value="34"></div>
+      <div><label for="pmHip">Hip</label><input type="number" id="pmHip" min="0" step="any" value="40"></div>
+      <div><label for="pmLength">Garment length</label><input type="number" id="pmLength" min="0" step="any" value="28"></div>
+      <div><label for="pmSleeve">Sleeve length</label><input type="number" id="pmSleeve" min="0" step="any" value="9"></div>
+      <div><label for="pmShoulder">Shoulder width</label><input type="number" id="pmShoulder" min="0" step="any" value="18"></div>
+      <div><label for="pmEase">Ease (extra room)</label><input type="number" id="pmEase" min="0" step="any" value="4"></div>
+      <div><label for="pmSeam">Seam allowance (each side)</label><input type="number" id="pmSeam" min="0" step="any" value="0.5"></div>
+    </div>
+    <button type="button" onclick="pmGo()">Make pattern measurements</button>
+    <div id="pmPrint" style="display:none">
+      <h2 id="pmPrintTitle" style="margin-top:18px"></h2>
+      <div id="pmSvg" style="margin-top:10px;overflow-x:auto"></div>
+      <table class="tbl">
+        <tr><th>Piece</th><th>Qty</th><th>Finished W × L</th><th>Cut W × L (with seam allowance)</th></tr>
+        <tbody id="pmRows"></tbody>
+      </table>
+      <p class="hint" id="pmNote"></p>
+    </div>
+    <button type="button" class="sec" id="pmPrintBtn" style="display:none" onclick="window.print()">Print pattern sheet</button>
+    <div class="err" id="pmErr"></div>
+    <p class="hint">This is a basic block / measurement aid to get you started — not a substitute for professional pattern drafting and fit testing. Always make a sample (toile) and check the fit before cutting good fabric. For trousers, garment length means the outseam (waist to hem); for a skirt, waist to hem.</p>
+  </div>
+  <div class="info">
+    <h2>How to use the Pattern Making Tool</h2>
+    <p>Choose the garment and unit, then enter the body measurements. Garment length is shoulder-to-hem for tops, outseam for trousers, and waist-to-hem for a skirt.</p>
+    <p>Set the ease (extra room over the body — about 4 inches for a regular t-shirt, 2 for slim, 6 for loose) and your seam allowance, then tap Make pattern measurements.</p>
+    <p>The table gives finished and cut sizes for every piece, and the diagram shows the pieces with their cut dimensions. Tap Print pattern sheet to print just the table and diagram for your cutting table.</p>
+    <p>Draft the curves (neckline, armhole, sleeve cap, crotch) on paper from these measurements, sew a sample, and adjust the fit before cutting bulk fabric.</p>
+    <p>Learn more about <a href="https://en.wikipedia.org/wiki/Pattern_(sewing)" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">sewing patterns</a> on Wikipedia.</p>
+  </div>
+  <div class="info">
+    <h2>Frequently asked questions</h2>
+<p><strong>What is ease in pattern making?</strong><br>Ease is the extra room added over the body measurement so the garment can be worn and moved in. A regular t-shirt usually has about 4 inches of chest ease; slim fits use less and loose fits more.</p>
+<p><strong>Do the cut sizes include seam allowance?</strong><br>Yes. The cut width and length add your seam allowance on every side. The finished column shows the size after sewing, before allowance.</p>
+<p><strong>Can I cut fabric directly from the diagram?</strong><br>No — the diagram is a schematic layout, not a full-size pattern. Use the measurements to draft the pieces on paper, including curves, then fit-test a sample.</p>
+<p><strong>What measurements do I need for trousers?</strong><br>Waist, hip and outseam length (waist to hem). The tool splits the hip measurement into front and back legs, with the back leg slightly wider for seat room.</p>
+
+  </div>
+  <div class="info">
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="fabric-consumption-calculator.html">Fabric Consumption Calculator</a> — how much fabric an order needs</li>
+      <li><a href="seam-allowance-calculator.html">Seam Allowance & Cutting Calculator</a> — finished size to cutting size</li>
+      <li><a href="size-chart-converter.html">Size Chart Converter</a> — XS to 5XL in inches and cm</li>
+      <li><a href="fabric-shrinkage-calculator.html">Fabric Shrinkage Calculator</a> — shrinkage % and cutting allowance</li>
+
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Found a problem?</h2>
+    <p>If this tool is not working right, or something prints wrong, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20%E2%80%94%20Pattern%20Making%20Tool%20problem">mzbutt129@gmail.com</a>.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+
+function tkErr(id, msg){ var e=document.getElementById(id); if(!e) return; e.textContent=msg; e.style.display="block"; }
+function tkHideErr(id){ var e=document.getElementById(id); if(e) e.style.display="none"; }
+function tkNum(v){ return v.toLocaleString("en-US", {maximumFractionDigits: 2}); }
+function tkMoney(v){ return v.toLocaleString("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 2}); }
+function tkCopyText(t, btn){
+  function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied!"; setTimeout(function(){ btn.textContent=o; }, 1200); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ tkCopyFallback(t); done(); }); }
+  else { tkCopyFallback(t); done(); }
+}
+function tkCopyFallback(t){
+  var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+
+/*TK-LOGIC-START*/
+function patternCalc(m, garment, ease, seam){
+  function piece(name, qty, w, l, note){
+    return {name: name, qty: qty, width: w, length: l,
+            cutWidth: w + 2 * seam, cutLength: l + 2 * seam, note: note || ""};
+  }
+  var pieces = [];
+  if(garment === "tshirt" || garment === "shirt"){
+    var bodyW = (m.chest + ease) / 2;
+    pieces.push(piece("Front body", 1, bodyW, m.length, "Neck width about " + (m.chest * 0.18).toFixed(1)));
+    pieces.push(piece("Back body", 1, bodyW, m.length, ""));
+    pieces.push(piece("Sleeve", 2, (m.chest + ease) * 0.24, m.sleeve, "Flat sleeve width"));
+    if(garment === "shirt"){
+      pieces.push(piece("Collar", 1, m.chest * 0.42, 3, "Collar band length approx."));
+      pieces.push(piece("Cuff", 2, m.chest * 0.24, 2.5, ""));
+      pieces.push(piece("Front placket", 1, 3, m.length, ""));
+    } else {
+      pieces.push(piece("Neck rib", 1, m.chest * 0.42, 2, "Stretch rib, cut shorter than neck opening"));
+    }
+  } else if(garment === "trouser"){
+    var hipEase = ease / 2;
+    pieces.push(piece("Front leg", 2, (m.hip + hipEase) / 4, m.length, "Outseam length"));
+    pieces.push(piece("Back leg", 2, (m.hip + hipEase) / 4 + 1, m.length, "Back is wider for seat room"));
+    pieces.push(piece("Waistband", 1, m.waist + hipEase, 3, "Fold in half lengthways"));
+    pieces.push(piece("Pocket bag", 2, 7, 9, "Typical front pocket"));
+  } else if(garment === "skirt"){
+    var hipEase2 = ease / 2;
+    pieces.push(piece("Front skirt", 1, (m.hip + hipEase2) / 2, m.length, "Waist dart intake: " + Math.max(0, (m.hip - m.waist) / 2).toFixed(1) + " total"));
+    pieces.push(piece("Back skirt", 1, (m.hip + hipEase2) / 2, m.length, ""));
+    pieces.push(piece("Waistband", 1, m.waist + 1, 3, "Fold in half lengthways"));
+  }
+  return pieces;
+}
+/*TK-LOGIC-END*/
+
+function pmGarmentChange(){
+  var g = document.getElementById("pmGarment").value;
+  var len = document.getElementById("pmLength");
+  var sleeve = document.getElementById("pmSleeve");
+  if(g === "trouser"){ len.value = 40; }
+  else if(g === "skirt"){ len.value = 24; }
+  else if(g === "shirt"){ len.value = 29; sleeve.value = 24; }
+  else { len.value = 28; sleeve.value = 9; }
+}
+function pmGo(){
+  tkHideErr("pmErr");
+  var unit = document.getElementById("pmUnit").value;
+  var f = (unit === "cm") ? (1 / 2.54) : 1;
+  function val(id){ return parseFloat(document.getElementById(id).value) * f; }
+  var m = {chest: val("pmChest"), waist: val("pmWaist"), hip: val("pmHip"),
+           length: val("pmLength"), sleeve: val("pmSleeve"), shoulder: val("pmShoulder")};
+  var ease = val("pmEase"), seam = val("pmSeam");
+  var garment = document.getElementById("pmGarment").value;
+  var need = (garment === "trouser" || garment === "skirt")
+    ? ["waist", "hip", "length"] : ["chest", "length", "sleeve"];
+  for(var i = 0; i < need.length; i++){
+    if(!(m[need[i]] > 0)){ tkErr("pmErr", "Enter a valid " + need[i] + " measurement."); return; }
+  }
+  if(!(ease >= 0) || !(seam >= 0)){ tkErr("pmErr", "Ease and seam allowance cannot be negative."); return; }
+  var pieces = patternCalc(m, garment, ease, seam);
+  var names = {tshirt: "T-shirt", shirt: "Shirt", trouser: "Trouser", skirt: "Skirt"};
+  document.getElementById("pmPrintTitle").textContent =
+    names[garment] + " pattern measurements (inches, seam allowance " + tkNum(seam) + " in)";
+  var rows = "";
+  pieces.forEach(function(p){
+    rows += "<tr><td>" + p.name + (p.note ? "<br><span class='small'>" + p.note + "</span>" : "") +
+      "</td><td>" + p.qty + "</td><td>" + tkNum(p.width) + " × " + tkNum(p.length) +
+      "</td><td><strong>" + tkNum(p.cutWidth) + " × " + tkNum(p.cutLength) + "</strong></td></tr>";
+  });
+  document.getElementById("pmRows").innerHTML = rows;
+  document.getElementById("pmNote").textContent =
+    "Cut sizes include " + tkNum(seam) + " in seam allowance on every side. Basic block aid only — draft curves (neck, armhole, crotch) on paper and fit-test a sample before bulk cutting.";
+  /* Simple SVG layout: scaled rectangles with dimension labels */
+  var scale = 7, x = 10, y = 10, maxY = 0, svg = "";
+  var rowH = 0;
+  pieces.forEach(function(p){
+    var w = Math.max(46, p.cutWidth * scale), h = Math.max(34, p.cutLength * scale * 0.55);
+    if(x + w > 610){ x = 10; y += rowH + 34; rowH = 0; }
+    svg += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+      '" fill="#e8eef7" stroke="#1450a0" stroke-width="1.5" rx="4"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 - 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2a5c">' + p.name + " ×" + p.qty + "</text>" +
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 13) + '" text-anchor="middle" font-size="11" fill="#1450a0">' +
+      tkNum(p.cutWidth) + " × " + tkNum(p.cutLength) + ' in</text>';
+    x += w + 14;
+    if(h > rowH) rowH = h;
+    if(y + h > maxY) maxY = y + h;
+  });
+  document.getElementById("pmSvg").innerHTML =
+    '<svg width="620" height="' + (maxY + 16) + '" viewBox="0 0 620 ' + (maxY + 16) +
+    '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pattern piece layout diagram">' + svg + "</svg>" +
+    '<p class="small">Layout diagram is schematic (not to scale for cutting) — use the cut measurements in the table.</p>';
+  document.getElementById("pmPrint").style.display = "block";
+  document.getElementById("pmPrintBtn").style.display = "block";
+}
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+</body>
+</html>
