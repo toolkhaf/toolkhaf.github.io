@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Loan EMI and Amortisation Work | ToolKhaf</title>
+<meta name="description" content="How a loan EMI is split between interest and principal, a checked worked example, reducing-balance versus flat rate, and the true total cost of borrowing.">
+<link rel="canonical" href="https://toolkhaf.github.io/guide-loan-emi.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: #1450a0; font-weight: 600; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  header a { color: inherit; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 24px 18px 10px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  h1 { font-size: 30px; line-height:1.25; margin-bottom: 8px; }
+  .byline { color:#5a6b84; font-size:14px; margin-bottom:20px; }
+  .article { background:#fff; border-radius:14px; padding:28px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .article h2 { font-size:19px; margin:26px 0 8px; text-transform:uppercase; }
+  .article h2:first-child { margin-top:0; }
+  .article p, .article li { color:#3f4c63; font-size:16px; line-height:1.75; margin-bottom:12px; }
+  .article ul, .article ol { padding-left:22px; margin-bottom:12px; }
+  .article table { width:100%; border-collapse:collapse; margin:14px 0; font-size:15px; }
+  .article th, .article td { border:1px solid #d7deea; padding:9px 10px; text-align:left; }
+  .article th { background:#e8eef7; }
+  .callout { background:#e8eef7; border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .callout p { margin:0; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How Loan EMI and Amortisation Really Work", "description": "How a loan EMI is split between interest and principal, a checked worked example, reducing-balance versus flat rate, and the true total cost of borrowing.", "url": "https://toolkhaf.github.io/guide-loan-emi.html", "mainEntityOfPage": "https://toolkhaf.github.io/guide-loan-emi.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Muhammad Zarrar Butt"}, "publisher": {"@type": "Organization", "name": "ToolKhaf", "url": "https://toolkhaf.github.io/"}}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZTSJL3BPB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YZTSJL3BPB');
+</script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>How Loan EMI and Amortisation Really Work</h1>
+  <p class="byline">By Muhammad Zarrar Butt, ToolKhaf — Updated 22 December 2026</p>
+  <article class="article">
+<p>Two loans can carry the same headline interest rate and still cost very different amounts. The reason usually sits inside the monthly payment — the EMI, or equated monthly instalment — and in how interest is charged on the balance. This guide walks through the maths in plain language so you can compare offers with confidence. For your own figures, use our free <a href="loan-calculator.html">Loan Calculator</a> and <a href="mortgage-calculator.html">Mortgage Calculator</a>.</p>
+<h2>WHAT AN EMI REALLY CONTAINS</h2>
+<p>Every EMI has two parts. One part pays the interest charged for that month; the other part repays a slice of the amount you borrowed, called the principal. The payment stays the same each month, but the mix inside it changes. Early on, when the outstanding balance is large, interest takes a big share and the principal falls slowly. Later, the balance is smaller, interest shrinks, and most of each payment clears principal. This process is called amortisation, and it is why a loan balance seems to fall painfully slowly at first, then faster towards the end.</p>
+<p>The formula uses the principal, the monthly interest rate (annual rate divided by 12) and the number of payments. A bigger loan, a higher rate or a longer term all raise total interest, even when a longer term makes each payment look smaller.</p>
+<h2>A WORKED EXAMPLE, CHECKED</h2>
+<p>Take a loan of 100,000 (the currency does not matter for the maths) at 12 percent annual interest, repaid over 12 months. The monthly rate is 1 percent, and the EMI works out to 8,884.88. Over the year you pay 106,618.55 in total, so the interest cost is 6,618.55. Selected months from the repayment schedule show the shifting mix:</p>
+<table><tr><th>Month</th><th>EMI</th><th>Interest part</th><th>Principal part</th><th>Balance after</th></tr>
+<tr><td>1</td><td>8,884.88</td><td>1,000.00</td><td>7,884.88</td><td>92,115.12</td></tr>
+<tr><td>2</td><td>8,884.88</td><td>921.15</td><td>7,963.73</td><td>84,151.39</td></tr>
+<tr><td>3</td><td>8,884.88</td><td>841.51</td><td>8,043.36</td><td>76,108.03</td></tr>
+<tr><td>6</td><td>8,884.88</td><td>597.79</td><td>8,287.09</td><td>51,492.11</td></tr>
+<tr><td>12</td><td>8,884.88</td><td>87.97</td><td>8,796.91</td><td>0.00</td></tr></table>
+<p>In month one, interest is charged on the full 100,000, giving exactly 1,000. By the final month the balance before payment is only about 8,797, so interest is just 87.97. The payment never changed; the balance underneath it did. If a lender's schedule does not behave this way, ask why before signing.</p>
+<h2>REDUCING BALANCE VERSUS FLAT RATE</h2>
+<p>The example above uses the reducing-balance method: interest is charged only on what you still owe. A flat-rate loan charges interest on the original amount for the whole term, even though you are repaying it month by month. At a flat 12 percent on 100,000 for one year, interest is a full 12,000 and the monthly payment is 9,333.33 — almost double the interest of the reducing-balance loan at the same quoted 12 percent.</p>
+<p>This is the single most important comparison to make. A flat rate that looks lower than a competitor's reducing rate can easily be the more expensive loan. Whenever you are quoted a rate, ask one direct question: is interest charged on the reducing balance or on the original amount? Then compare the total amount repayable, not the rate alone. Our <a href="percentage-calculator.html">Percentage Calculator</a> helps you sanity-check quoted percentages, and the <a href="guide-percentage.html">Percentage Guide</a> explains the common traps.</p>
+<h2>THE REAL COST OF A LONGER TERM</h2>
+<p>Stretching a loan over more months lowers the EMI, but every extra month is another month of interest on a balance that falls more slowly. Run the same loan at two or three terms and compare total interest, not just the monthly figure. A slightly higher EMI over a shorter term often saves a surprising amount overall.</p>
+<p>Also count costs outside the EMI: processing fees, bundled insurance, late charges and early-repayment penalties. Ask for the total amount repayable in writing, including every fee, and keep that document.</p>
+<h2>REPAYING EARLY AND OVERPAYING</h2>
+<p>Because interest follows the balance, extra payments made early save more than the same payments made late. Even small regular overpayments can shorten a loan noticeably. Check first that your agreement allows overpayments without penalty, and that extra money is applied to principal rather than held against future instalments. Keep an emergency cash buffer rather than clearing every debt at once.</p>
+<h2>BEFORE YOU SIGN</h2>
+<ul>
+<li>Confirm whether the rate is reducing-balance or flat, fixed or variable.</li>
+<li>Compare the total amount repayable across at least two lenders.</li>
+<li>Check fees, insurance, late charges and early-repayment penalties.</li>
+<li>Make sure the EMI still fits your budget if income dips for a month or two.</li>
+<li>Never borrow to cover routine spending that will still be there after the loan ends.</li>
+</ul>
+<div class="callout"><p><strong>Financial disclaimer:</strong> This guide is general educational information only, not financial advice. Loan terms, rates and regulations vary by lender and country. Read your agreement carefully and consider independent professional advice before borrowing.</p></div>
+<h2>KEEP READING</h2>
+<ul>
+<li><a href="loan-calculator.html">Loan Calculator</a> — work out your EMI</li>
+<li><a href="compound-interest-calculator.html">Compound Interest Calculator</a> — see growth over time</li>
+<li><a href="guide-percentage.html">Percentage Guide</a> — discounts, markup and percentage change</li>
+<li><a href="guide-bmi.html">BMI Guide</a> — what your BMI number really means</li>
+<li><a href="guide-fabric-consumption.html">Fabric Consumption Guide</a> — costing fabric per garment</li>
+</ul>
+  </article>
+</div>
+<section class="toolkhaf-disclaimer" style="max-width:900px;margin:28px auto;padding:16px 20px;border:1px solid #d7deea;border-radius:12px;background:#f4f6fb;color:#5a6a82;font-size:13px;line-height:1.6;">
+  <h2 style="margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#33415c;">DISCLAIMER</h2>
+  <p style="margin:0;">DISCLAIMER: These tools are provided for general guidance only. All measurements, calculations, patterns, results and previews are estimates and are not guaranteed to be exact. ToolKhaf accepts no liability for any miscalculation, measurement error, incorrect pattern, printing or scaling error, fit issue, fabric behaviour, financial or other loss, or production loss arising from the use of these tools. Users must independently verify all data, conduct their own research, check print calibration, and approve a physical sample before cutting fabric or starting any production operation. Use of these tools is entirely at the user's own risk.</p>
+</section>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+<div id="tkCookie" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:auto;background:#10233f;color:#fff;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">ToolKhaf uses cookies for Google Analytics and, if approved, Google AdSense advertising. By continuing to use this site you agree to our <a href="privacy-policy.html" style="color:#7fe3f0;font-weight:700">Privacy Policy</a>. <button onclick="localStorage.setItem('tkCookieOk','1');document.getElementById('tkCookie').style.display='none'" style="margin-left:10px;padding:7px 16px;border:0;border-radius:8px;background:#0e9aa8;color:#fff;font-weight:700;cursor:pointer">OK</button></div>
+<script>if(!localStorage.getItem('tkCookieOk'))document.getElementById('tkCookie').style.display='block';</script>
+</body>
+</html>
