@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Compression Guide: JPG, PNG, WebP, Quality and Resize Sizes | ToolKhaf</title>
+<meta name="description" content="How image compression works: JPG vs PNG vs WebP, quality settings, resizing for forms and email, and worked file-size examples.">
+<link rel="canonical" href="https://toolkhaf.github.io/guide-image-compression.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.65; }
+  a { color: #1450a0; font-weight: 600; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  header a { color: inherit; text-decoration: none; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; text-transform: uppercase; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  h1 { font-size: 30px; line-height: 1.25; margin-bottom: 8px; text-transform: uppercase; }
+  .sub { color: #4a5568; font-size: 17px; margin-bottom: 8px; }
+  .author { color: #5a6b84; font-size: 14px; margin-bottom: 20px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 10px; text-transform: uppercase; }
+  .info p { color: #4a5568; font-size: 15.5px; margin-bottom: 12px; }
+  .info ul, .info ol { color: #4a5568; font-size: 15.5px; padding-left: 22px; margin-bottom: 12px; }
+  .info li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; color: #4a5568; }
+  th, td { border: 1px solid #d7deea; padding: 8px 10px; text-align: left; }
+  th { background: #f4f6fb; color: #1a2233; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Image Compression Guide", "description": "How image compression works: JPG vs PNG vs WebP, quality settings, resizing for forms and email, and worked file-size examples.", "url": "https://toolkhaf.github.io/guide-image-compression.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Muhammad Zarrar Butt"}, "publisher": {"@type": "Organization", "name": "ToolKhaf", "url": "https://toolkhaf.github.io/"}, "mainEntityOfPage": "https://toolkhaf.github.io/guide-image-compression.html"}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZTSJL3BPB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YZTSJL3BPB');
+</script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Image Compression Guide</h1>
+  <p class="sub">Smaller photos that still look good — formats, quality settings and sizes for forms, email and websites.</p>
+  <p class="author">By Muhammad Zarrar Butt, ToolKhaf — Updated 22 December 2026</p>
+
+  <div class="info">
+    <h2>WHY IMAGE FILE SIZE MATTERS</h2>
+    <p>Phone cameras produce photos of 3 to 8 megabytes each. Fine for your gallery, but a problem elsewhere: forms rejecting uploads over 200 KB, emails that bounce, web pages loading slowly on mobile data. Compression reduces file size, ideally with no visible loss. Done well, a photo can shrink to a tenth of its original size and still look perfectly good.</p>
+    <p>There are two separate levers, and using both is the secret. The first is <strong>dimensions</strong> — how many pixels wide and tall the image is. The second is <strong>compression quality</strong> — how aggressively the format discards detail. Most people only touch the quality slider, but resizing is usually the bigger win, because a photo displayed at 800 pixels wide gains nothing from being 4000 pixels wide.</p>
+  </div>
+  <div class="info">
+    <h2>JPG, PNG AND WEBP: CHOOSING THE RIGHT FORMAT</h2>
+    <p><strong>JPG (JPEG)</strong> is designed for photographs. It uses lossy compression, meaning it permanently discards some detail your eye barely notices, in exchange for much smaller files. It does not support transparency, and it can make sharp text and hard edges look fuzzy or blotchy. For photos of people, products and places, JPG is still a reliable default that opens everywhere.</p>
+    <p><strong>PNG</strong> uses lossless compression: every pixel is preserved exactly. That makes it perfect for screenshots, diagrams, logos, documents and anything with text or transparency — but photographs saved as PNG are often several times larger than the same image as JPG. If a screenshot of a form or a receipt must stay crisp and readable, PNG is worth its size; if it is a photo, it usually is not.</p>
+    <p><strong>WebP</strong> is newer and typically a quarter to a third smaller than JPG at similar quality, with transparency support. Modern browsers and phones handle it well, so it suits websites. The caution is older software and some official portals that insist on JPG or PNG — follow a form's accepted-format list exactly. Our <a href="image-converter.html">Image Converter</a> switches formats, and the <a href="image-compressor.html">Image Compressor</a> reduces size in your browser.</p>
+  </div>
+  <div class="info">
+    <h2>QUALITY VERSUS SIZE: FINDING THE SWEET SPOT</h2>
+    <p>Quality settings run from 0 to 100 in most tools, but the scale is not standardised — quality 80 in one program is not identical to quality 80 in another. As a guide, JPG quality around 75 to 85 usually looks indistinguishable from the original on screen while cutting the file dramatically. Dropping to 60 may still be acceptable for a small web image, while below 50, blocky artefacts and smeared colours become obvious, especially around faces and text. Going above 90 adds a lot of size for detail almost nobody can see.</p>
+    <p>Remember that lossy compression is one-way. Each time you re-save a JPG, it is compressed again and loses a little more. So always keep your original photo untouched, and export compressed copies from it for each purpose. Never compress an already-compressed copy if the original still exists.</p>
+  </div>
+  <div class="info">
+    <h2>WORKED EXAMPLES: FORMS, EMAIL AND WEBSITES</h2>
+    <p>Take a typical phone photo of 4000 × 3000 pixels at about 4 MB. Here is what sensible settings produce — exact numbers vary with the scene, since detailed images compress less than plain ones:</p>
+    <table>
+      <tr><th>Use</th><th>Suggested size</th><th>Typical result</th></tr>
+      <tr><td>Website or blog</td><td>1600 px wide, JPG quality 80</td><td>About 250–450 KB</td></tr>
+      <tr><td>Email attachment</td><td>1920 px wide, JPG quality 80</td><td>About 350–600 KB per photo</td></tr>
+      <tr><td>Form upload, 200 KB limit</td><td>1200 px wide, JPG quality 70</td><td>About 120–200 KB</td></tr>
+      <tr><td>Passport-style or ID photo</td><td>As the portal specifies, often 600 × 600 px</td><td>Often under 100 KB</td></tr>
+      <tr><td>WhatsApp or social sharing</td><td>1600 px wide, JPG quality 80</td><td>About 250–450 KB</td></tr>
+    </table>
+    <p>For email, keep the whole message under about 10 MB; many mailboxes reject larger attachments. Ten resized photos at 400 KB travel easily where ten 4 MB originals would fail. For forms, read the stated limit and dimensions first, resize with our <a href="image-resizer.html">Image Resizer</a>, then compress safely under the limit — not exactly on it. If scan text becomes unreadable, raise dimensions and lower quality instead; readable text matters more than a pretty background.</p>
+  </div>
+  <div class="info">
+    <h2>PRINTING, DPI AND A FEW PRACTICAL WARNINGS</h2>
+    <p>For screens, only pixel dimensions matter; the DPI value stored in a file is just a label. For print, pixels needed equals inches multiplied by DPI. A 6 × 4 inch photo printed at 300 DPI needs 1800 × 1200 pixels, so a 1600-pixel-wide copy is nearly there, while an 800-pixel copy will look soft. Keep full-size originals of anything you might print large.</p>
+    <p>Two final points. Photos can contain hidden metadata, including GPS location; compressing often removes it, which helps privacy when sharing publicly, but check rather than assume. And cropping before compressing helps twice, removing unneeded scene and reducing dimensions — our <a href="image-cropper.html">Image Cropper</a> handles that. Routine: keep the original, resize to what is required, save photos as JPG or WebP at quality 75–85, keep screenshots as PNG, and check at full size before sending.</p>
+  </div>
+
+</div>
+<section class="toolkhaf-disclaimer" style="max-width:900px;margin:28px auto;padding:16px 20px;border:1px solid #d7deea;border-radius:12px;background:#f4f6fb;color:#5a6a82;font-size:13px;line-height:1.6;">
+  <h2 style="margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#33415c;">DISCLAIMER</h2>
+  <p style="margin:0;">DISCLAIMER: These tools are provided for general guidance only. All measurements, calculations, patterns, results and previews are estimates and are not guaranteed to be exact. ToolKhaf accepts no liability for any miscalculation, measurement error, incorrect pattern, printing or scaling error, fit issue, fabric behaviour, financial or other loss, or production loss arising from the use of these tools. Users must independently verify all data, conduct their own research, check print calibration, and approve a physical sample before cutting fabric or starting any production operation. Use of these tools is entirely at the user's own risk.</p>
+</section>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
+
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+<div id="tkCookie" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:auto;background:#10233f;color:#fff;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">ToolKhaf uses cookies for Google Analytics and, if approved, Google AdSense advertising. By continuing to use this site you agree to our <a href="privacy-policy.html" style="color:#7fe3f0;font-weight:700">Privacy Policy</a>. <button onclick="localStorage.setItem('tkCookieOk','1');document.getElementById('tkCookie').style.display='none'" style="margin-left:10px;padding:7px 16px;border:0;border-radius:8px;background:#0e9aa8;color:#fff;font-weight:700;cursor:pointer">OK</button></div>
+<script>if(!localStorage.getItem('tkCookieOk'))document.getElementById('tkCookie').style.display='block';</script>
+</body>
+</html>
