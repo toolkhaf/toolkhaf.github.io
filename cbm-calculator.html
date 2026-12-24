@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBM Calculator — Carton Volume &amp; Volumetric Weight | ToolKhaf</title>
+<meta name="description" content="Free CBM calculator for shipping: carton volume in cubic metres, total CBM, air volumetric weight and chargeable weight for export orders.">
+<link rel="canonical" href="https://toolkhaf.github.io/cbm-calculator.html">
+<meta property="og:title" content="CBM Calculator — Carton Volume &amp; Volumetric Weight | ToolKhaf">
+<meta property="og:description" content="Free CBM calculator for shipping: carton volume in cubic metres, total CBM, air volumetric weight and chargeable weight for export orders.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolkhaf.github.io/cbm-calculator.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .bigout { font-size: 30px; font-weight: 800; color: #1450a0; text-align: center; margin-top: 16px; line-height: 1.25; word-break: break-word; }
+  .winner { background: #e8eef7; border-radius: 12px; padding: 16px; margin-top: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1450a0; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "CBM Calculator \u2014 Carton Volume & Volumetric Weight | ToolKhaf", "url": "https://toolkhaf.github.io/cbm-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free CBM calculator for shipping: carton volume in cubic metres, total CBM, air volumetric weight and chargeable weight for export orders."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate CBM?", "acceptedAnswer": {"@type": "Answer", "text": "CBM = length \u00d7 width \u00d7 height in metres. In centimetres: L \u00d7 W \u00d7 H \u00f7 1,000,000. A 60 \u00d7 40 \u00d7 40 cm carton is 96,000 \u00f7 1,000,000 = 0.096 CBM."}}, {"@type": "Question", "name": "What is volumetric weight?", "acceptedAnswer": {"@type": "Answer", "text": "Airlines charge for space as well as weight: volumetric kg = L \u00d7 W \u00d7 H (cm) \u00f7 5000. The same carton is 96,000 \u00f7 5000 = 19.2 kg volumetric."}}, {"@type": "Question", "name": "What is chargeable weight?", "acceptedAnswer": {"@type": "Answer", "text": "Whichever is higher \u2014 actual weight or volumetric weight. Light, bulky goods like garments usually pay on volumetric weight."}}, {"@type": "Question", "name": "How much fits in a 20ft container?", "acceptedAnswer": {"@type": "Answer", "text": "About 28 CBM usable in practice (roughly 33 CBM gross). A 40ft holds about 58\u201360 CBM usable, and a 40ft high-cube about 68 CBM."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZTSJL3BPB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YZTSJL3BPB');</script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+<p class="crumb"><a href="index.html">← All tools</a></p>
+<h1>CBM Calculator</h1>
+<p class="sub">Carton volume, total CBM and chargeable weight for shipping.</p>
+<div class="tool">
+<label for="cbL">Carton length (cm)</label>
+<input type="number" id="cbL" min="0" step="any" value="60">
+<label for="cbW">Carton width (cm)</label>
+<input type="number" id="cbW" min="0" step="any" value="40">
+<label for="cbH">Carton height (cm)</label>
+<input type="number" id="cbH" min="0" step="any" value="40">
+<label for="cbQty">Number of cartons</label>
+<input type="number" id="cbQty" min="0" step="any" value="10">
+<label for="cbKg">Actual weight per carton (kg)</label>
+<input type="number" id="cbKg" min="0" step="any" value="15">
+<button type="button" onclick="go()">Calculate</button>
+<div class="bigout" id="out" style="display:none" aria-live="polite"></div>
+<p class="center small" id="sub" style="display:none"></p>
+<div class="err" id="err"></div>
+<p class="hint">Measure the outside of the packed carton, including any bulge. Air freight volumetric weight uses length × width × height (cm) ÷ 5000.</p>
+</div>
+<div class="info">
+<h2>How to use the CBM Calculator</h2>
+<p>Measure one packed carton in centimetres: length, width and height.</p>
+<p>Enter how many cartons and the actual weight of one carton.</p>
+<p>Tap Calculate for CBM per carton, total CBM, volumetric weight and chargeable weight.</p>
+<p>Learn more about <a href="https://en.wikipedia.org/wiki/Dimensional_weight" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">dimensional weight</a> on Wikipedia.</p>
+</div>
+<div class="info">
+<h2>Frequently asked questions</h2>
+<p><strong>How do I calculate CBM?</strong><br>CBM = length × width × height in metres. In centimetres: L × W × H ÷ 1,000,000. A 60 × 40 × 40 cm carton is 96,000 ÷ 1,000,000 = 0.096 CBM.</p>
+<p><strong>What is volumetric weight?</strong><br>Airlines charge for space as well as weight: volumetric kg = L × W × H (cm) ÷ 5000. The same carton is 96,000 ÷ 5000 = 19.2 kg volumetric.</p>
+<p><strong>What is chargeable weight?</strong><br>Whichever is higher — actual weight or volumetric weight. Light, bulky goods like garments usually pay on volumetric weight.</p>
+<p><strong>How much fits in a 20ft container?</strong><br>About 28 CBM usable in practice (roughly 33 CBM gross). A 40ft holds about 58–60 CBM usable, and a 40ft high-cube about 68 CBM.</p>
+</div>
+<div class="info">
+<h2>Related tools</h2>
+<ul>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="invoice-generator.html">Invoice Generator</a></li>
+<li><a href="garment-costing-calculator.html">Garment Costing Calculator</a></li>
+<li><a href="size-ratio-calculator.html">Size Ratio Calculator</a></li>
+</ul>
+</div>
+<div class="info">
+<h2>Found a problem?</h2>
+<p>If this tool is not working right, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20problem">mzbutt129@gmail.com</a>.</p>
+</div>
+</div>
+<section class="toolkhaf-guide" style="max-width:900px;margin:28px auto;padding:24px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);color:#4a5568;font-size:15px;line-height:1.7;">
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">WHAT THIS TOOL DOES</h2>
+<p>Freight is priced by space as much as by weight, and CBM — cubic metres — is the language of that space. This calculator converts carton dimensions into CBM per carton and total CBM for the shipment, then applies the standard air-freight volumetric divisor of 5000 to find volumetric and chargeable weight. Exporters of garments, textiles and other light bulky goods use these three numbers to compare sea LCL, air freight and courier quotations before goods leave the factory.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">HOW TO USE IT, STEP BY STEP</h2>
+<p>Measure a finished, packed carton on its outside faces, in centimetres, and weigh it. Enter the dimensions, carton count and weight per carton, then press Calculate. If cartons differ in size, run each size separately and add the totals. Send the resulting total CBM, gross weight and carton count to your forwarder — those are exactly the figures needed for an accurate freight quote, and guessing them is how invoices grow later.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">WORKED EXAMPLE</h2>
+<p>A 60 × 40 × 40 cm carton is 0.096 CBM. Ten such cartons total 0.96 CBM — just under one cubic metre for sea LCL pricing. Volumetric weight per carton is 60 × 40 × 40 ÷ 5000 = 19.2 kg, so ten cartons are 192 kg volumetric against, say, 150 kg actual weight. Air freight would charge on 192 kg, which is why compressing garments and right-sizing cartons saves real money.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">TIPS AND COMMON MISTAKES</h2>
+<p>Measure after packing, not from the empty carton specification — stuffed cartons bulge and carriers measure the bulge. Do not mix inches and centimetres; convert first. Remember pallet height and weight count toward the shipment when goods are palletised. Finally, sea LCL is often billed per CBM with a minimum, while air uses chargeable kilograms, so run both numbers before choosing how to ship.</p>
+</section>
+<section style="max-width:900px;margin:20px auto;padding:18px 20px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:15px;line-height:1.7;color:#4a5568"><h2 style="color:#1a2233;font-size:17px;margin:0 0 8px;text-transform:uppercase">RELATED TOOLS</h2><p style="margin:0"><a href="unit-converter.html" style="color:#1450a0;font-weight:600">Unit Converter</a> · <a href="invoice-generator.html" style="color:#1450a0;font-weight:600">Invoice Generator</a> · <a href="garment-costing-calculator.html" style="color:#1450a0;font-weight:600">Garment Costing Calculator</a> · <a href="size-ratio-calculator.html" style="color:#1450a0;font-weight:600">Size Ratio Calculator</a></p></section>
+<section class="toolkhaf-disclaimer" style="max-width:900px;margin:28px auto;padding:16px 20px;border:1px solid #d7deea;border-radius:12px;background:#f4f6fb;color:#5a6a82;font-size:13px;line-height:1.6;">
+  <h2 style="margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#33415c;">DISCLAIMER</h2>
+  <p style="margin:0;">DISCLAIMER: These tools are provided for general guidance only. All measurements, calculations, patterns, results and previews are estimates and are not guaranteed to be exact. ToolKhaf accepts no liability for any miscalculation, measurement error, incorrect pattern, printing or scaling error, fit issue, fabric behaviour, financial or other loss, or production loss arising from the use of these tools. Users must independently verify all data, conduct their own research, check print calibration, and approve a physical sample before cutting fabric or starting any production operation. Use of these tools is entirely at the user's own risk.</p>
+</section>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
+<script>
+
+function tkErr(id,msg){var e=document.getElementById(id);if(!e)return;e.textContent=msg;e.style.display="block";}
+function tkHideErr(id){var e=document.getElementById(id);if(e)e.style.display="none";}
+function tkNum(v){return v.toLocaleString("en-US",{maximumFractionDigits:2});}
+function v(id){return parseFloat(document.getElementById(id).value);}
+function show(outId,subId,big,sub){var o=document.getElementById(outId),s=document.getElementById(subId);o.textContent=big;s.innerHTML=sub;o.style.display="block";s.style.display="block";}
+
+/*TK-LOGIC-START*/
+function go(){tkHideErr("err");var L=v("cbL"),W=v("cbW"),H=v("cbH"),q=Math.max(1,Math.round(v("cbQty")||1)),kg=v("cbKg");
+ if(!(L>0)||!(W>0)||!(H>0)||!(kg>=0)){tkErr("err","Enter carton dimensions above zero and a weight of zero or more.");return;}
+ var cbm=L*W*H/1000000,vol=L*W*H/5000,actual=kg*q,volT=vol*q,charge=Math.max(actual,volT);
+ show("out","sub",tkNum(cbm*q)+" CBM total","Per carton: <b>"+cbm.toFixed(3)+" CBM</b> · volumetric weight <b>"+tkNum(vol)+" kg</b>.<br>"+q+" cartons: total <b>"+tkNum(cbm*q)+" CBM</b>, actual weight <b>"+tkNum(actual)+" kg</b>, volumetric <b>"+tkNum(volT)+" kg</b>.<br>Chargeable weight (air, ÷5000): <b>"+tkNum(charge)+" kg</b>");}
+/*TK-LOGIC-END*/
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+<div id="tkCookie" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:auto;background:#10233f;color:#fff;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">ToolKhaf uses cookies for Google Analytics and, if approved, Google AdSense advertising. By continuing to use this site you agree to our <a href="privacy-policy.html" style="color:#7fe3f0;font-weight:700">Privacy Policy</a>. <button onclick="localStorage.setItem('tkCookieOk','1');document.getElementById('tkCookie').style.display='none'" style="margin-left:10px;padding:7px 16px;border:0;border-radius:8px;background:#0e9aa8;color:#fff;font-weight:700;cursor:pointer">OK</button></div>
+<script>if(!localStorage.getItem('tkCookieOk'))document.getElementById('tkCookie').style.display='block';</script>
+</body>
+</html>
