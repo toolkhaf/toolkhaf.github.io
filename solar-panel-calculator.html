@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Panel Calculator — Panels &amp; Battery Size for Your Load | ToolKhaf</title>
+<meta name="description" content="Free solar panel calculator: from load watts, hours of use and sun hours, find panel watts needed, number of panels and battery amp-hours.">
+<link rel="canonical" href="https://toolkhaf.github.io/solar-panel-calculator.html">
+<meta property="og:title" content="Solar Panel Calculator — Panels &amp; Battery Size for Your Load | ToolKhaf">
+<meta property="og:description" content="Free solar panel calculator: from load watts, hours of use and sun hours, find panel watts needed, number of panels and battery amp-hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolkhaf.github.io/solar-panel-calculator.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  button { width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  button:hover { background: #0f2a5c; }
+  .result { display: none; text-align: center; margin-top: 20px; padding: 18px; border-radius: 12px; background: #e8eef7; }
+  .result .num { font-size: 44px; font-weight: 800; color: #1450a0; }
+  .result .cat { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .result .note { color: #4a5568; font-size: 14px; margin-top: 6px; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p, .info li { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  .info ul { padding-left: 20px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+
+  select, textarea { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; font-family: inherit; }
+  select:focus, textarea:focus { border-color: #1450a0; }
+  textarea { resize: vertical; min-height: 110px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button { margin-top: 0; }
+  button.sec { background: #e8eef7; color: #1450a0; }
+  button.sec:hover { background: #d5e0f0; }
+  .err { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1c; font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: #f4f6fb; border: 1px solid #cbd5e0; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  table.tbl th, table.tbl td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  table.tbl th { background: #e8eef7; }
+  table.tbl input, table.tbl select { padding: 8px 10px; font-size: 15px; }
+  .small { font-size: 14px; color: #5a6b84; }
+  .big { font-size: 52px; font-weight: 800; color: #1450a0; text-align: center; line-height: 1.1; }
+  .center { text-align: center; }
+  .swatch { border-radius: 12px; padding: 34px 8px 10px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .swatch.light { color: #1a2233; text-shadow: none; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .preview { height: 150px; border-radius: 12px; margin-top: 16px; border: 1px solid #cbd5e0; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .clock { background: #e8eef7; border-radius: 10px; padding: 10px 12px; }
+  .clock .city { font-weight: 700; font-size: 14px; }
+  .clock .time { font-size: 20px; font-weight: 800; color: #1450a0; }
+  .clock .date { font-size: 13px; color: #5a6b84; }
+  .info a { color: #1450a0; font-weight: 600; }
+  .info a:hover { text-decoration: underline; }
+  
+
+  .stat { margin-top: 14px; font-size: 15px; }
+  .stat b { color: #1450a0; }
+  .hint { font-size: 14px; color: #5a6b84; margin-top: 12px; }
+  .presetrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .presetrow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; }
+  .chk { font-weight: 600; font-size: 14px; margin-top: 12px; }
+  .chk input { width: auto; margin-right: 6px; }
+  .outbox { margin-top: 16px; }
+  .outbox .mono { margin-top: 8px; }
+  .copybtn { width: auto; margin: 6px 0 0; padding: 7px 14px; font-size: 13px; }
+  .bigout { font-size: 30px; font-weight: 800; color: #1450a0; text-align: center; margin-top: 16px; line-height: 1.25; word-break: break-word; }
+  .winner { background: #e8eef7; border-radius: 12px; padding: 16px; margin-top: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1450a0; }
+
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solar Panel Calculator \u2014 Panels & Battery Size for Your Load | ToolKhaf", "url": "https://toolkhaf.github.io/solar-panel-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free solar panel calculator: from load watts, hours of use and sun hours, find panel watts needed, number of panels and battery amp-hours."}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many solar panels do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Daily energy (Wh) = load watts \u00d7 hours. Panel watts needed = Wh \u00f7 (peak sun hours \u00d7 efficiency after losses). A 500 W load for 4 hours uses 2,000 Wh; at 5 sun hours and 25% losses you need about 533 W of panels."}}, {"@type": "Question", "name": "What are peak sun hours?", "acceptedAnswer": {"@type": "Answer", "text": "The equivalent hours of full-strength sunshine per day, typically 4\u20136 depending on place and season \u2014 much less than total daylight hours."}}, {"@type": "Question", "name": "How big a battery do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Battery Ah = daily Wh \u00d7 backup days \u00f7 (voltage \u00d7 usable depth). For 2,000 Wh, 1 day, 12 V and 50% depth: 2,000 \u00f7 6 = about 333 Ah."}}, {"@type": "Question", "name": "Lead-acid or lithium depth?", "acceptedAnswer": {"@type": "Answer", "text": "Lead-acid batteries should only use about 50% of their capacity for long life; lithium (LiFePO4) can use about 80%. Enter the right figure for your battery type."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZTSJL3BPB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YZTSJL3BPB');</script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+<p class="crumb"><a href="index.html">← All tools</a></p>
+<h1>Solar Panel Calculator</h1>
+<p class="sub">Size your solar panels and battery from your daily load.</p>
+<div class="tool">
+<label for="spLoad">Total load (watts)</label>
+<input type="number" id="spLoad" min="0" step="any" value="500">
+<label for="spHours">Hours used per day</label>
+<input type="number" id="spHours" min="0" step="any" value="4">
+<label for="spSun">Peak sun hours per day</label>
+<input type="number" id="spSun" min="0" step="any" value="5">
+<label for="spPanel">One panel size (watts)</label>
+<input type="number" id="spPanel" min="0" step="any" value="550">
+<label for="spLoss">System losses % (inverter, dust, heat)</label>
+<input type="number" id="spLoss" min="0" step="any" value="25">
+<label for="spVolt">Battery voltage</label>
+<select id="spVolt"><option value="12">12 V</option><option value="24">24 V</option><option value="48">48 V</option></select>
+<label for="spDays">Battery backup (days)</label>
+<input type="number" id="spDays" min="0" step="any" value="1">
+<label for="spDod">Battery usable depth % (50 lead-acid, 80 lithium)</label>
+<input type="number" id="spDod" min="0" step="any" value="50">
+<button type="button" onclick="go()">Calculate</button>
+<div class="bigout" id="out" style="display:none" aria-live="polite"></div>
+<p class="center small" id="sub" style="display:none"></p>
+<div class="err" id="err"></div>
+<p class="hint">Peak sun hours are not daylight hours — most places get 4–6. Add every load: fans, lights, fridge, TV, pump, with realistic hours.</p>
+</div>
+<div class="info">
+<h2>How to use the Solar Panel Calculator</h2>
+<p>Add up your load in watts and how many hours a day it runs.</p>
+<p>Enter peak sun hours for your area (usually 4–6), one panel’s watt size, and system losses.</p>
+<p>Choose battery voltage, backup days and usable depth, then tap Calculate for panel watts, panel count and battery Ah.</p>
+<p>Learn more about <a href="https://en.wikipedia.org/wiki/Solar_panel" target="_blank" rel="noopener" style="color:#1450a0;font-weight:600">solar panels</a> on Wikipedia.</p>
+</div>
+<div class="info">
+<h2>Frequently asked questions</h2>
+<p><strong>How many solar panels do I need?</strong><br>Daily energy (Wh) = load watts × hours. Panel watts needed = Wh ÷ (peak sun hours × efficiency after losses). A 500 W load for 4 hours uses 2,000 Wh; at 5 sun hours and 25% losses you need about 533 W of panels.</p>
+<p><strong>What are peak sun hours?</strong><br>The equivalent hours of full-strength sunshine per day, typically 4–6 depending on place and season — much less than total daylight hours.</p>
+<p><strong>How big a battery do I need?</strong><br>Battery Ah = daily Wh × backup days ÷ (voltage × usable depth). For 2,000 Wh, 1 day, 12 V and 50% depth: 2,000 ÷ 6 = about 333 Ah.</p>
+<p><strong>Lead-acid or lithium depth?</strong><br>Lead-acid batteries should only use about 50% of their capacity for long life; lithium (LiFePO4) can use about 80%. Enter the right figure for your battery type.</p>
+</div>
+<div class="info">
+<h2>Related tools</h2>
+<ul>
+<li><a href="electricity-bill-calculator.html">Electricity Bill Calculator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="fuel-cost-calculator.html">Fuel Cost Calculator</a></li>
+</ul>
+</div>
+<div class="info">
+<h2>Found a problem?</h2>
+<p>If this tool is not working right, tell us and we will fix it — email <a href="mailto:mzbutt129@gmail.com?subject=ToolKhaf%20problem">mzbutt129@gmail.com</a>.</p>
+</div>
+</div>
+<section class="toolkhaf-guide" style="max-width:900px;margin:28px auto;padding:24px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);color:#4a5568;font-size:15px;line-height:1.7;">
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">WHAT THIS TOOL DOES</h2>
+<p>Sizing a solar system starts with energy, not panel count. This calculator takes your real load — watts multiplied by hours per day — and works backwards through sunshine and system losses to the panel wattage you must install, how many panels of a chosen size that means, and the battery capacity in amp-hours for the backup you want. It is a planning estimate for homes, shops, tube wells and small factories deciding between system sizes and quotations.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">HOW TO USE IT, STEP BY STEP</h2>
+<p>List every appliance with its watts and honest daily hours; a fridge cycles, so use its average rather than its label maximum. Enter peak sun hours for your city and season, the watt size of panels you are quoted, and losses for inverter, wiring, dust and heat — 20–30% is realistic. Choose battery voltage (higher voltage suits bigger systems), backup days and usable depth for your battery chemistry, then press Calculate and compare quotations on equal terms.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">WORKED EXAMPLE</h2>
+<p>A 500 W load running 4 hours needs 2,000 watt-hours a day. With 5 peak sun hours and 25% losses, required panel capacity is 2,000 ÷ (5 × 0.75) = about 533 W, so one modern 550 W panel just covers it on a good day. Battery for one day at 12 V using 50% of a lead-acid bank is 2,000 ÷ (12 × 0.5) = about 333 Ah — two 200 Ah batteries would give comfortable margin.</p>
+<h2 style="color:#1a2233;font-size:19px;margin:18px 0 8px;text-transform:uppercase;">TIPS AND COMMON MISTAKES</h2>
+<p>Undersizing usually comes from optimistic sun hours and forgotten loads like a water pump’s starting surge. Winter sun is weaker, panels lose output when hot or dusty, and batteries age — build in headroom rather than designing to the exact watt. This estimate does not replace an installer’s site survey for shading, roof strength, cable runs and protection devices, and grid-tied or net-metering rules differ by country and utility.</p>
+</section>
+<section style="max-width:900px;margin:20px auto;padding:18px 20px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:15px;line-height:1.7;color:#4a5568"><h2 style="color:#1a2233;font-size:17px;margin:0 0 8px;text-transform:uppercase">RELATED TOOLS</h2><p style="margin:0"><a href="electricity-bill-calculator.html" style="color:#1450a0;font-weight:600">Electricity Bill Calculator</a> · <a href="unit-converter.html" style="color:#1450a0;font-weight:600">Unit Converter</a> · <a href="percentage-calculator.html" style="color:#1450a0;font-weight:600">Percentage Calculator</a> · <a href="fuel-cost-calculator.html" style="color:#1450a0;font-weight:600">Fuel Cost Calculator</a></p></section>
+<section class="toolkhaf-disclaimer" style="max-width:900px;margin:28px auto;padding:16px 20px;border:1px solid #d7deea;border-radius:12px;background:#f4f6fb;color:#5a6a82;font-size:13px;line-height:1.6;">
+  <h2 style="margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#33415c;">DISCLAIMER</h2>
+  <p style="margin:0;">DISCLAIMER: These tools are provided for general guidance only. All measurements, calculations, patterns, results and previews are estimates and are not guaranteed to be exact. ToolKhaf accepts no liability for any miscalculation, measurement error, incorrect pattern, printing or scaling error, fit issue, fabric behaviour, financial or other loss, or production loss arising from the use of these tools. Users must independently verify all data, conduct their own research, check print calibration, and approve a physical sample before cutting fabric or starting any production operation. Use of these tools is entirely at the user's own risk.</p>
+</section>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
+<script>
+
+function tkErr(id,msg){var e=document.getElementById(id);if(!e)return;e.textContent=msg;e.style.display="block";}
+function tkHideErr(id){var e=document.getElementById(id);if(e)e.style.display="none";}
+function tkNum(v){return v.toLocaleString("en-US",{maximumFractionDigits:2});}
+function v(id){return parseFloat(document.getElementById(id).value);}
+function show(outId,subId,big,sub){var o=document.getElementById(outId),s=document.getElementById(subId);o.textContent=big;s.innerHTML=sub;o.style.display="block";s.style.display="block";}
+
+/*TK-LOGIC-START*/
+function go(){tkHideErr("err");var load=v("spLoad"),hrs=v("spHours"),sun=v("spSun"),panel=v("spPanel"),loss=v("spLoss"),volt=parseFloat(document.getElementById("spVolt").value),days=v("spDays"),dod=v("spDod");
+ if(!(load>0)||!(hrs>0)||!(sun>0)||!(panel>0)||!(loss>=0&&loss<90)||!(days>0)||!(dod>0&&dod<=100)){tkErr("err","Check the fields: load, hours, sun hours and panel watts above zero; losses under 90%; depth 1–100%.");return;}
+ var wh=load*hrs,wp=wh/(sun*(1-loss/100)),count=Math.ceil(wp/panel),ah=wh*days/(volt*dod/100);
+ show("out","sub",tkNum(wp)+" W of solar panels needed","Daily energy: <b>"+tkNum(wh)+" Wh</b> ("+tkNum(wh/1000)+" kWh).<br>Panels: <b>"+count+" × "+tkNum(panel)+" W</b> = "+tkNum(count*panel)+" W installed.<br>Battery: <b>"+tkNum(ah)+" Ah at "+volt+" V</b> for "+tkNum(days)+" day(s) backup at "+tkNum(dod)+"% usable depth.");}
+/*TK-LOGIC-END*/
+</script>
+<style>
+.tk-lang-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#1450a0;color:#fff;border:none;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tk-lang-btn:hover{background:#0f2a5c}
+.tk-lang-menu{position:fixed;right:18px;bottom:74px;z-index:9999;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px;min-width:210px;display:none}
+.tk-lang-menu.open{display:block}
+.tk-lang-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 12px;font-size:15px;font-family:inherit;color:#1a2233;cursor:pointer;border-radius:8px}
+.tk-lang-menu button:hover{background:#f4f6fb}
+.tk-lang-menu button.active{font-weight:700;color:#1450a0}
+</style>
+<button class="tk-lang-btn" id="tkLangBtn" type="button">&#127760; Language</button>
+<div class="tk-lang-menu" id="tkLangMenu"></div>
+<script>
+(function(){
+var langs=[["en","English"],["ur","\u0627\u0631\u062f\u0648 (Urdu)"],["hi","\u0939\u093f\u0928\u094d\u0926\u0940 (Hindi)"],["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629 (Arabic)"],["es","Espa\u00f1ol (Spanish)"],["fr","Fran\u00e7ais (French)"],["pt","Portugu\u00eas"],["tr","T\u00fcrk\u00e7e"],["id","Bahasa Indonesia"],["bn","\u09ac\u09be\u0982\u09b2\u09be (Bengali)"]];
+var isTranslated=location.hostname.indexOf(".translate.goog")!==-1;
+var sp=new URLSearchParams(location.search);
+[" _x_tr_sl","_x_tr_tl","_x_tr_hl","_x_tr_pto","_x_tr_hist"].forEach(function(k){sp.delete(k.trim());});
+var qs=sp.toString();
+var base=location.pathname+(qs?"?"+qs:"");
+var btn=document.getElementById("tkLangBtn");
+var menu=document.getElementById("tkLangMenu");
+var current="en";
+if(isTranslated){var mm=location.search.match(/_x_tr_tl=([a-z-]+)/);if(mm)current=mm[1];}
+langs.forEach(function(l){
+var b=document.createElement("button");b.type="button";b.textContent=l[1];
+if(l[0]===current)b.className="active";
+b.onclick=function(){
+if(l[0]==="en"){location.href="https://toolkhaf.github.io"+base;}
+else{location.href="https://toolkhaf-github-io.translate.goog"+base+(qs?"&":"?")+"_x_tr_sl=en&_x_tr_tl="+l[0]+"&_x_tr_hl=en";}
+};
+menu.appendChild(b);
+});
+btn.onclick=function(){menu.classList.toggle("open");};
+document.addEventListener("click",function(e){if(e.target!==btn&&!menu.contains(e.target))menu.classList.remove("open");});
+})();
+</script>
+
+<div id="tkCookie" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:auto;background:#10233f;color:#fff;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)">ToolKhaf uses cookies for Google Analytics and, if approved, Google AdSense advertising. By continuing to use this site you agree to our <a href="privacy-policy.html" style="color:#7fe3f0;font-weight:700">Privacy Policy</a>. <button onclick="localStorage.setItem('tkCookieOk','1');document.getElementById('tkCookie').style.display='none'" style="margin-left:10px;padding:7px 16px;border:0;border-radius:8px;background:#0e9aa8;color:#fff;font-weight:700;cursor:pointer">OK</button></div>
+<script>if(!localStorage.getItem('tkCookieOk'))document.getElementById('tkCookie').style.display='block';</script>
+</body>
+</html>
